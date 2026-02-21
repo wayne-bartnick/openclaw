@@ -1,0 +1,40 @@
+# Docker Compose configuration for OpenClaw with Ollama
+#
+services:
+  ollama:
+    build:
+      context: ./ollama
+      dockerfile: Dockerfile
+    container_name: ollama
+    environment:
+      - OLLAMA_KEEP_ALIVE=15m
+      - OLLAMA_MAX_LOADED_MODELS=1
+      - OLLAMA_VRAM_HEADER_BUFFER=512
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - /cache/ollama:/root/.ollama
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - default
+
+  openclaw-gateway:
+    environment:
+      - OPENCLAW_VERBOSE=true
+      - OPENCLAW_LOG_LEVEL=debug
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+networks:
+  default:

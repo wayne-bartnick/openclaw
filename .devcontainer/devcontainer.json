@@ -1,0 +1,48 @@
+{
+  "name": "OpenClaw Dev",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "features": {
+		"ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "moby": false
+    },
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/sshd:1": {}
+  },
+  "forwardPorts": [18789],
+  "portsAttributes": {
+    "18789": {
+      "label": "OpenClaw Control",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "workspaceMount": "source=/mnt/c/Users/wbartnick/repos/openclaw,target=/workspaces/openclaw,type=bind,consistency=cached",
+  "workspaceFolder": "/workspaces/openclaw",
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postStartCommand": "bash -lc 'sleep 5; nohup autossh -M 0 -N openclaw-server > /tmp/autossh.log 2>&1 &'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bierner.markdown-preview-github-styles",
+        "dbaeumer.vscode-eslint",
+        "eamodio.gitlens",
+        "esbenp.prettier-vscode",
+        "ms-azuretools.vscode-docker",
+        "ms-vscode-remote.remote-containers",
+        "ms-vscode-remote.remote-ssh",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "typescript.preferences.importModuleSpecifier": "relative"
+      }
+    }
+  },
+  "mounts": [
+    "source=/home/kmadmin/.openclaw,target=/workspaces/openclaw/.openclaw,type=bind,consistency=cached"
+  ]
+}
