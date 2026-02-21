@@ -1,5 +1,5 @@
 # bespoke .gitignore file for the OpenClaw project
-#.openclaw/
+.openclaw/
 
 # Created by https://www.toptal.com/developers/gitignore/api/visualstudiocode,dotenv,certificates
 # Edit at https://www.toptal.com/developers/gitignore?templates=visualstudiocode,dotenv,certificates
@@ -35,4 +35,3 @@
 .ionide
 
 # End of https://www.toptal.com/developers/gitignore/api/visualstudiocode,dotenv,certificates.openclaw/workspace/
-.openclaw/
